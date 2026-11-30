@@ -106,6 +106,26 @@ dsh plugin --profile web remove dsh-guizang-design              # 卸载
 
 用的不是 `web` 这个 profile 时，把 `--profile web` 换成你自己的。**桌面版不能用命令行**：桌面版用的 `desktop` profile 只能由 App 管理，`dsh plugin --profile desktop` 会直接报错，请走插件页面。
 
+### 在 Antigravity 中安装
+
+本仓库同时内置了 [Antigravity](https://antigravity.google) 插件适配（`.antigravity-plugin/plugin.json`、`mcp_config.json`、`rules/AGENTS.md` 与基于 MCP Apps 的可视化工作室），不影响 DeepSeek Harness 使用：
+
+```bash
+# 方式一：用 Antigravity CLI 直接从 GitHub 安装
+agy plugin install https://github.com/op7418/dsh-guizang-design
+
+# 方式二：克隆到全局插件目录（适合需要本地渲染卡片 / PDF / 缩略图的场景）
+git clone https://github.com/op7418/dsh-guizang-design.git ~/.gemini/config/plugins/guizang-design
+cd ~/.gemini/config/plugins/guizang-design && npm install --omit=dev
+```
+
+> 说明：`agy plugin install` 展开的插件目录为只读，升级时会被整目录替换；如果需要使用卡片出图、网页 PDF/长图导出或作品缩略图等依赖 `playwright` / `puppeteer-core` / `subset-font` 的本地脚本，推荐使用方式二（`git clone` + `npm install --omit=dev`），或在可写目录安装运行依赖。新装插件会被自动发现；更新了 MCP Server 代码后，请在 Antigravity 的 **Customizations / MCP Servers** 中重启 `guizang-design_studio`。
+
+装好后的能力范围：
+- **5 个 skill**：`guizang-ppt-skill`、`guizang-social-card-skill`、`guizang-page-skill`、`humanizer-zh`、`guizang-voice`，在 Antigravity App / CLI / IDE 里都可直接用 `/<skill>` 或自然语言触发。
+- **「歸藏设计」工作室（MCP App，仅 Antigravity App v2.34.0+ 渲染界面；CLI 与 IDE 提供纯文本 MCP 工具）**：可从左侧栏全页入口（`global`）、右侧辅助栏 `+` 菜单（`aux_pane`），或在对话中让模型调用 `open_studio` 打开；支持侧栏左下角随时切换 `中 / EN`。在右侧辅助栏里编辑草稿后可一键发送到当前对话、开启新对话或附到下条消息；在左侧栏全页视图里不绑定具体对话，可编辑草稿后一键复制粘贴到任意对话。
+- **数据互通**：默认与 DSH 共享 `~/.dsh/guizang-design/`（可用环境变量 `GUIZANG_DESIGN_DATA_DIR` 覆盖）；「从我的本地对话学习」会读取本机 **Antigravity App** 对话记录及（如有）DSH 会话记录（Antigravity IDE/CLI 暂不产生同格式 transcript）。
+
 ### 按需准备
 
 - **卡片出图**用 Playwright 的 Chromium。第一次出图如果提示缺少浏览器，运行 `npx playwright install chromium`。
@@ -195,6 +215,7 @@ dsh plugin --profile web add link:$PWD   # 本地调试
 | `own-skills/` | 插件自己的 skill（语气档案） |
 | `examples/` | 官方示例，用 `node tools/vendor-examples.mjs` 生成 |
 | `scripts/` | `library.mjs`（作品库）、`voice.mjs`（语气档案）的命令行版本，手动处理用 |
+| `.antigravity-plugin/`、`antigravity/`、`mcp_config.json`、`rules/` | Antigravity 插件适配：清单、联合语料收集、MCP Server 与打包后的单文件 MCP App（改动前端后用 `npm run build:antigravity` 重新生成） |
 
 ## License
 

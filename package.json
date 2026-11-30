@@ -62,8 +62,13 @@
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"
   },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "esbuild": "^0.28.2"
+  },
   "scripts": {
     "vendor": "node tools/vendor-skills.mjs && node tools/vendor-examples.mjs",
+    "build:antigravity": "node tools/build-antigravity-app.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "license": "AGPL-3.0-only"

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/antigravity/mcp-server.mjs"],
+      "tools": {
+        "guizang_voice": {
+          "eager": true
+        },
+        "guizang_library_add": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

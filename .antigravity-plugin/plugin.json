@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "guizang-design",
+  "displayName": "歸藏设计",
+  "version": "0.1.4",
+  "description": "歸藏内容生产设计套件：网页 PPT、图文卡片、网页排版、去 AI 味、个人语气档案与可视化工作室，同一套瑞士风/杂志风设计系统。",
+  "logo": "icon.png",
+  "skills": ["./own-skills"],
+  "suggestedPrompts": [
+    "打开歸藏设计工作室，查看我的作品、工作流和官方示例",
+    "用 guizang-page-skill 把这篇文章排成精排单页网页",
+    "用 guizang-voice 学习我的写作语气并建立个人语气档案"
+  ],
+  "author": {
+    "name": "op7418",
+    "url": "https://github.com/op7418"
+  },
+  "homepage": "https://github.com/op7418/dsh-guizang-design",
+  "repository": "https://github.com/op7418/dsh-guizang-design",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "design-system",
+    "ppt",
+    "social-card",
+    "typography",
+    "humanizer",
+    "voice-profile"
+  ]
+}

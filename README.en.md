@@ -96,6 +96,26 @@ dsh plugin --profile web remove dsh-guizang-design              # uninstall
 
 Replace `--profile web` with your own profile if you use another one. **The desktop app cannot use the CLI**: its `desktop` profile is managed only by the app, and `dsh plugin --profile desktop` exits with an error. Use the Plugins page there.
 
+### Install in Antigravity
+
+This repository also ships native [Antigravity](https://antigravity.google) plugin support (`.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, and an MCP App Studio UI) without affecting DeepSeek Harness:
+
+```bash
+# Option 1: Install directly from GitHub via Antigravity CLI
+agy plugin install https://github.com/op7418/dsh-guizang-design
+
+# Option 2: Clone into the global plugins folder (recommended if you render cards, PDFs, or thumbnails locally)
+git clone https://github.com/op7418/dsh-guizang-design.git ~/.gemini/config/plugins/guizang-design
+cd ~/.gemini/config/plugins/guizang-design && npm install --omit=dev
+```
+
+> Note: Plugins installed via `agy plugin install` are unpacked into a read-only directory replaced on updates. For local rendering scripts that need `playwright` / `puppeteer-core` / `subset-font`, use Option 2 (`git clone` + `npm install --omit=dev`) or install runtime dependencies in a writable location. Newly added plugins are discovered automatically; after updating MCP server code, restart `guizang-design_studio` in **Customizations / MCP Servers**.
+
+What you get:
+- **All 5 skills** load automatically (`guizang-ppt-skill`, `guizang-social-card-skill`, `guizang-page-skill`, `humanizer-zh`, `guizang-voice`) across Antigravity App, CLI, and IDE.
+- **Guizang Design Studio (MCP App, renders in Antigravity App v2.34.0+; CLI and IDE expose the text MCP tools)**: available from the left sidebar (`global`), the auxiliary pane `+` menu (`aux_pane`), or via `open_studio`, with a built-in `中 / EN` language toggle in the sidebar. In the auxiliary pane (`aux_pane`), edited drafts can be sent directly to the current/new chat, attached as context, or copied; in the full-page sidebar view (`global`), which is not bound to a conversation, drafts are copied to paste into any chat.
+- **Shared local data**: shares `~/.dsh/guizang-design/` with DSH by default (override with `GUIZANG_DESIGN_DATA_DIR`). "Learn from my local chats" collects user messages from local **Antigravity App** transcripts and (if present) DSH sessions.
+
 ### Optional
 
 - Card rendering uses Playwright's Chromium. If the first render reports a missing browser, run `npx playwright install chromium`.
