@@ -3,6 +3,7 @@
 中文 | [English](README.en.md)
 
 [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh)（dsh）与 [Antigravity](https://antigravity.google) 双平台插件（[Antigravity 安装说明](#在-antigravity-中安装)）。把歸藏的内容生产 skill 装进客户端：网页 PPT、图文卡片、网页排版、去 AI 味，外加一个学你写作语气的语气档案。前三个共用同一套设计系统，同一篇内容做成 PPT、卡片和网页，主题、字体和版式是一家人。
+[![dshq](https://raw.githubusercontent.com/op7418/dsh-guizang-design/gh-pages/dshq.svg)](https://github.com/op7418/dsh-guizang-design/actions/workflows/dshq.yml)
 
 侧栏多一个「歸藏设计」页面：从这里开始创作，回看做过的作品，一键「做同款」，或者用现成的内容生产工作流。
 
