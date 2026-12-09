@@ -3,6 +3,7 @@
 [中文](README.md) | English
 
 A plugin for both [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh) (dsh) and [Antigravity](https://antigravity.google) ([Antigravity install guide](#install-in-antigravity)) that installs Guizang's content skills — web slide decks, social cards, typeset web pages and Chinese de-AI editing — plus a writing-voice profile. The first three share one design system, so a deck, a card set and a web page made from the same content use the same themes, fonts and layout language.
+[![dshq](https://raw.githubusercontent.com/op7418/dsh-guizang-design/gh-pages/dshq.svg)](https://github.com/op7418/dsh-guizang-design/actions/workflows/dshq.yml)
 
 It also adds a **Guizang Design** page to the sidebar: start a skill, browse what you have made, make another one in the same style, or run a multi-skill workflow.
 
